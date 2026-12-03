@@ -43,7 +43,7 @@ h2{font-size:clamp(32px,4vw,44px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
 .btn.limao{background:var(--limao)}
 .btn:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--tinta)}
-.btn svg{width:17px;height:17px}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
 .etiqueta{display:inline-block;border:1.5px solid var(--tinta);padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--creme)}
 
@@ -80,11 +80,6 @@ h2{font-size:clamp(32px,4vw,44px)}
 .capa .caps{display:block}
 .nichos-linha{font-family:var(--serifa);font-style:italic;font-size:24px;margin-top:6px}
 .frase{margin:14px 0 28px;max-width:500px}
-.provas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px;max-width:500px}
-.prova{background:var(--rosa);border:1.5px solid var(--tinta);padding:14px 12px;text-align:center}
-.prova b{display:block;font-family:var(--serifa);font-weight:400;font-size:30px;line-height:1.1}
-.prova span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.prova b.lacuna-txt{font-size:13px;margin-bottom:6px}
 
 /* Estúdio da capa: polaroid, câmera, tirinha e selo */
 .estudio{position:relative;width:100%;max-width:560px;aspect-ratio:1/.98;justify-self:center}
@@ -204,6 +199,7 @@ h2{font-size:clamp(32px,4vw,44px)}
 .pola-video .vmeta{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--apoio)}
 
 /* Contato */
+.titulo-cursivo{font-family:var(--cursiva);font-weight:400;line-height:1;color:var(--vinho);letter-spacing:0}
 .contato{text-align:center}
 .contato .titulo-cursivo{font-size:clamp(68px,9vw,118px)}
 .contato .sub{margin:14px auto 0}
@@ -218,7 +214,7 @@ h2{font-size:clamp(32px,4vw,44px)}
 .form .btn{width:100%}
 .form-erro{background:var(--rosa);border:1.5px solid var(--tinta);padding:16px;font-size:14px;text-align:center;display:grid;gap:12px;justify-items:center}
 .form-ok{max-width:640px;margin:44px auto 0;background:var(--limao);border:1.5px solid var(--tinta);padding:26px;font-family:var(--serifa);font-size:30px}
-.duvidas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;text-align:left}
+.duvidas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;text-align:left}
 .duvida{border:1.5px solid var(--tinta);padding:20px}
 .duvida:nth-child(4n+1){background:var(--rosa)} .duvida:nth-child(4n+2){background:var(--lavanda)}
 .duvida:nth-child(4n+3){background:var(--limao)} .duvida:nth-child(4n){background:#fff}
@@ -265,8 +261,6 @@ footer .rod-nome{font-family:var(--cursiva);font-size:52px;line-height:1.2;color
   .capa{padding:calc(var(--topo) + 36px) 0 72px}
   .nome{font-size:76px}
   .nichos-linha{font-size:20px}
-  .prova b{font-size:24px}
-  .prova{padding:12px 6px}
   .acoes .btn{flex:1 1 100%}
   .estudio .adesivo{display:none}
   .faixa-item{font-size:24px}
@@ -308,7 +302,6 @@ footer .rod-nome{font-family:var(--cursiva);font-size:52px;line-height:1.2;color
         <h1 class="nome" id="capaNome"></h1>
         <p class="nichos-linha" id="capaNichos"></p>
         <p class="frase" id="capaFrase"></p>
-        <div class="provas" id="capaProvas"></div>
         <div class="acoes">
           <a class="btn limao" href="#nichos">Ver meus vídeos</a>
           <a class="btn" href="#contato">Falar comigo</a>
@@ -649,8 +642,6 @@ function montarCapa() {
   $('#capaNome').textContent = DADOS.nome;
   $('#capaNichos').textContent = 'UGC creator de ' + DADOS.nichosResumo;
   $('#capaFrase').textContent = DADOS.frase;
-  DADOS.provas.slice(0, 3).forEach((p) => $('#capaProvas').append(el('div', { class: 'prova' },
-    p.valor ? el('b', { text: p.valor }) : lacunaTexto('preencha', 'b'), el('span', { text: p.rotulo }))));
   colocarFoto($('#capaFoto'), DADOS.fotoCapa,
     'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível.', 'Foto de ' + DADOS.nome, false);
   colocarFoto($('#capaPolaroid'), DADOS.fotoPolaroid, 'Uma foto sua sorrindo', DADOS.nome + ' sorrindo', false);
@@ -819,12 +810,6 @@ const DADOS = {
   nichosResumo: "beleza, skincare e maquiagem",
   // A frase do que você faz pela marca
   frase: "Crio conteúdos autênticos e estratégicos que conectam marcas e pessoas, apresentando produtos de forma natural, como uma indicação de amiga, despertando confiança e vontade de comprar.",
-  // Os 3 números da capa (caixinhas rosa)
-  provas: [
-    { valor: "2", rotulo: "nichos" },
-    { valor: "7 a 10", rotulo: "dias de entrega" },
-    { valor: "2", rotulo: "revisões inclusas" }
-  ],
   // Fotos (na pasta midia)
   fotoCapa: "midia/capa.jpg",            // na tela da câmera
   fotoSobre: "midia/sobre.jpg",          // dentro do celular
@@ -864,10 +849,9 @@ const DADOS = {
   ],
   // As 4 dúvidas do contato (4 cards coloridos)
   duvidas: [
-    { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes sociais da sua marca. Pra usar em anúncio pago, é só somar R$ 150 por 30 dias." },
-    { pergunta: "Por quanto tempo?", resposta: "Nas redes da sua marca, o vídeo pode ficar postado sem prazo. Em anúncio pago, o uso vale por 30 dias e pode ser renovado." },
-    { pergunta: "Tem exclusividade?", resposta: "Não. Posso criar conteúdo para outras marcas do mesmo nicho." },
-    { pergunta: "Qual o prazo?", resposta: "A entrega leva de 7 a 10 dias." }
+    { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes sociais da sua marca. O uso em anúncio pago a gente combina em cada projeto." },
+    { pergunta: "Por quanto tempo?", resposta: "Nas redes da sua marca, o vídeo pode ficar postado sem prazo. Em anúncio pago, o tempo é combinado em cada projeto." },
+    { pergunta: "Tem exclusividade?", resposta: "Não. Posso criar conteúdo para outras marcas do mesmo nicho." }
   ]
 };
 </script>
