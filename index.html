@@ -698,7 +698,7 @@ function montarNichos() {
     const atualizar = () => {
       const ok = videos.length - faltando;
       qtd.textContent = ok === 1 ? '1 vídeo' : ok + ' vídeos';
-      minimo.hidden = ok >= 3;
+      minimo.hidden = ok >= (n.minimo ?? 3);
     };
     const pasta = 'midia/nichos/' + slug(n.nome) + '/';
     const polaroid = (v, op) => el('article', { class: 'pola-video' }, quadroVideo(v, op),
@@ -707,7 +707,7 @@ function montarNichos() {
       dica: 'Vídeo vertical de ' + n.nome + ' em .mp4, até 15 MB, na pasta ' + pasta,
       aoFaltar: () => { faltando++; atualizar(); }
     })));
-    for (let i = videos.length; i < 3; i++) trilho.append(polaroid({}, { dica: 'Coloque um vídeo de ' + n.nome + ' em ' + pasta }));
+    for (let i = videos.length; i < (n.minimo ?? 3); i++) trilho.append(polaroid({}, { dica: 'Coloque um vídeo de ' + n.nome + ' em ' + pasta }));
     atualizar();
 
     lista.append(el('div', { class: 'pagina-nicho', id },
@@ -807,7 +807,7 @@ const DADOS = {
   // ID do site no Umami (ex.: "1a2b3c4d-..."). Vazio = sem métricas.
   umami: "",
   // Seus nichos numa linha só (vira "UGC creator de ...")
-  nichosResumo: "beleza, skincare e maquiagem",
+  nichosResumo: "beleza, skincare, maquiagem e acessórios",
   // A frase do que você faz pela marca
   frase: "Crio conteúdos autênticos e estratégicos que conectam marcas e pessoas, apresentando produtos de forma natural, como uma indicação de amiga, despertando confiança e vontade de comprar.",
   // Fotos (na pasta midia)
@@ -816,7 +816,7 @@ const DADOS = {
   fotoPolaroid: "midia/fotos/polaroid.jpg",   // polaroid atrás da câmera
   fotosCabine: ["midia/fotos/cabine-1.jpg", "midia/fotos/cabine-2.jpg", "midia/fotos/cabine-3.jpg"], // tirinha de cabine (fica em preto e branco)
   // Formatos e nichos que passam na faixa lilás
-  formatos: ["UGC pra ADS", "Review", "Nativo", "Estético", "Unboxing", "Tutorial", "Beleza", "Skincare", "Maquiagem"],
+  formatos: ["UGC pra ADS", "Review", "Nativo", "Estético", "Unboxing", "Tutorial", "Beleza", "Skincare", "Maquiagem", "Acessórios"],
   // Texto do Sobre mim: um item por parágrafo. Item vazio = espaço listrado com dica.
   sobreTexto: [
     "Sou a Ana, UGC creator em Guanambi, na Bahia. Crio vídeos de beleza, skincare e maquiagem que apresentam o produto do jeito que a gente indica pra uma amiga.",
@@ -846,6 +846,9 @@ const DADOS = {
       { titulo: "Medicube Jelly", formato: "Review", video: "midia/nichos/skincare/2.mp4" },
       { titulo: "Simple Organic", formato: "Nativo", video: "midia/nichos/skincare/3.mp4" },
       { titulo: "Garnier Vitamina C", formato: "Review", video: "midia/nichos/skincare/4.mp4" }
+    ] },
+    { nome: "acessórios", minimo: 1, videos: [
+      { titulo: "Joias douradas", formato: "Nativo", video: "midia/nichos/acessorios/1.mp4" }
     ] }
   ],
   // As 4 dúvidas do contato (4 cards coloridos)
