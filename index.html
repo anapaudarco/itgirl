@@ -807,7 +807,7 @@ const DADOS = {
   // ID do site no Umami (ex.: "1a2b3c4d-..."). Vazio = sem métricas.
   umami: "",
   // Seus nichos numa linha só (vira "UGC creator de ...")
-  nichosResumo: "beleza, skincare, maquiagem e acessórios",
+  nichosResumo: "beleza, cabelo, skincare, maquiagem e acessórios",
   // A frase do que você faz pela marca
   frase: "Crio conteúdos autênticos e estratégicos que conectam marcas e pessoas, apresentando produtos de forma natural, como uma indicação de amiga, despertando confiança e vontade de comprar.",
   // Fotos (na pasta midia)
@@ -816,7 +816,7 @@ const DADOS = {
   fotoPolaroid: "midia/fotos/polaroid.jpg",   // polaroid atrás da câmera
   fotosCabine: ["midia/fotos/cabine-1.jpg", "midia/fotos/cabine-2.jpg", "midia/fotos/cabine-3.jpg"], // tirinha de cabine (fica em preto e branco)
   // Formatos e nichos que passam na faixa lilás
-  formatos: ["UGC pra ADS", "Review", "Nativo", "Estético", "Unboxing", "Tutorial", "Beleza", "Skincare", "Maquiagem", "Acessórios"],
+  formatos: ["UGC pra ADS", "Review", "Nativo", "Estético", "Unboxing", "Tutorial", "Beleza", "Cabelo", "Skincare", "Maquiagem", "Acessórios"],
   // Texto do Sobre mim: um item por parágrafo. Item vazio = espaço listrado com dica.
   sobreTexto: [
     "Sou a Ana, UGC creator em Guanambi, na Bahia. Crio vídeos de beleza, skincare e maquiagem que apresentam o produto do jeito que a gente indica pra uma amiga.",
@@ -833,7 +833,6 @@ const DADOS = {
   // etiqueta (opcional): selo em cima do vídeo, ex.: "✦ Estético".
   nichos: [
     { nome: "beleza", videos: [
-      { titulo: "Sebastian Dark Oil", formato: "Nativo", video: "midia/nichos/beleza/8.mp4" },
       { titulo: "Contém 1g Booster Iluminador", formato: "Tutorial", video: "midia/nichos/beleza/7.mp4" },
       { titulo: "Océane Glow Blush Stick", formato: "Nativo", video: "midia/nichos/beleza/1.mp4" },
       { titulo: "Océane · Grade", formato: "Estético", etiqueta: "✦ Estético", video: "midia/nichos/beleza/2.mp4" },
@@ -841,6 +840,9 @@ const DADOS = {
       { titulo: "Océane · Marca", formato: "Estético", etiqueta: "✦ Estético", video: "midia/nichos/beleza/4.mp4" },
       { titulo: "Océane · Tela dividida", formato: "Estético", etiqueta: "✦ Estético", video: "midia/nichos/beleza/5.mp4" },
       { titulo: "Océane · Celular", formato: "Estético", etiqueta: "✦ Estético", video: "midia/nichos/beleza/6.mp4" }
+    ] },
+    { nome: "cabelo", minimo: 1, videos: [
+      { titulo: "Sebastian Dark Oil", formato: "Nativo", video: "midia/nichos/cabelo/1.mp4" }
     ] },
     { nome: "skincare", videos: [
       { titulo: "Garnier Toque Seco", formato: "Review", video: "midia/nichos/skincare/1.mp4" },
